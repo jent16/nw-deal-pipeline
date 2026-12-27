@@ -5,53 +5,72 @@
 **End:** _(fill in at submit)_
 **Hours worked:** _(fill in at submit)_
 
-Copy this file into your repo and fill it in. One page. Plain words.
+> Draft written with Claude from my plan and session notes. ✏️ = rewrite in my own words before submitting.
 
-The brief left questions unanswered on purpose. This is where you show your thinking.
+## The user and the problem, in my own words ✏️
 
-## The user and the problem, in my own words
-
-Two or three sentences. Who is this for, and what does success look like for them?
+Daniel is an agent with about 30 live deals, and his problem isn't data entry. It's that nothing tells him which deal is about to slip. Success means he opens the app with coffee and knows his day in 30 seconds, and Priya stops asking for status updates because the app already answers.
 
 ## Five decisions I made
 
-For each: the decision, the options you considered, and why you chose this one.
+1. **Decision (product): seven stages, with two backward moves.** Lead → Evaluating → Offer Made → Negotiating → Under Contract → Closed, plus Dead.
+   - **Options:** a simple forward-only list, or a free-form status field.
+   - **Why:** real deals go backward. A counteroffer sends Negotiating back to Offer Made, and a failed inspection sends Under Contract back to Negotiating. Dead can only be reopened to Lead. Closed is final. Dead requires a reason, so Priya can see *why* deals die.
+2. **Decision (product): stale limits depend on the stage, and the morning order is overdue, then stale, then closing this week.**
+   - **Options:** one limit for every stage (for example, 10 days), or sorting by close date.
+   - **Why:** a Lead quiet for 3 days is going cold; a contract waiting 5 days on an appraisal is normal. The limits are Lead 2, Evaluating 5, Offer Made 3, Negotiating 3, Under Contract 7. A missed promise (an overdue next step) comes first because Daniel made it; silence is second.
+3. **Decision (product): Priya can add notes but can't move deals, and her notes don't reset staleness.**
+   - **Options:** read-only for Priya, or the same rights as Daniel.
+   - **Why:** she needs to ask "any update?" in the deal's history, not in a meeting. But if her note reset the timer, it would hide the exact deal she's worried about. Pipedrive's "rotting" feature resets on any note; I deliberately don't. Her notes are labeled "Priya (Manager)" and show as a badge on Daniel's card until he responds.
+4. **Decision (technical): rules as data tables in one pure file, and demo data dated relative to today.**
+   - **Options:** rules spread through the UI and database; fixed demo dates.
+   - **Why:** [`lib/rules.ts`](lib/rules.ts) has no database or clock, so all 49 moves and every boundary can be tested in milliseconds. Fixed dates would make every deal look "overdue" a week after I submit, so the seed is built relative to today and there's a "Reset demo data" button.
+5. **Decision (hosting): Vercel + Neon Postgres, proven with a throwaway app before the clock started.**
+   - **Options:** SQLite or JSON files on the host; Render or Railway.
+   - **Why:** files on Vercel are wiped on redeploy, which fails the persistence rule. Before starting, I deployed a hello-world, wrote rows, force-redeployed, and confirmed the rows survived. I repeated that test on the real app.
 
-1. **Decision:** / **Options:** / **Why:**
-2. **Decision:** / **Options:** / **Why:**
-3. **Decision:** / **Options:** / **Why:**
-4. **Decision:** / **Options:** / **Why:**
-5. **Decision:** / **Options:** / **Why:**
-
-Include at least one product decision, one technical decision, and one hosting decision.
-
-## Boundary rules (my calls, Dec 27)
+## Boundary rules (my calls)
 
 - **Stale** means quiet for *more than* the stage limit. A Lead touched exactly 2 days ago is fine; on day 3 it's stale.
-- **Overdue** means the next-step date is before today. Due today is not overdue yet.
+- **Overdue** means the next-step date is before today. Due today isn't overdue yet.
 - **Closing this week** means the expected close date is today through 7 days out.
 - **Days are calendar days in Central time**, not 24-hour blocks. The properties are in TX and GA, and "2 days" to an agent means two calendar days.
 
-## Reference checked
-
-Pipedrive's "rotting" feature works like my stale rule: a per-stage idle limit, with the deal tile turning red. I borrowed the tinted tile. The difference: in Pipedrive any note resets the timer. Here Priya's notes don't, so her "any update?" can't hide the deal she's worried about. (Source: Pipedrive help center, "The Rotting feature".)
-
 ## Assumptions
 
-What did you assume about the user, the data, or the domain? How would the product change if an assumption is wrong?
+- **One manager, and agents only see their own deals.** If agents shared deals, the "only the agent resets staleness" rule would need a "deal owner" concept.
+- **List price stands in for deal value.** The data has no offer or contract prices. If Priya forecasts revenue, she needs the contract price instead.
+- **Daniel's own activity is the signal.** Notes, next steps and stage moves all count; Priya's notes don't. If texts and calls happened outside the app, staleness would over-report. That's the case for logging calls.
+- **Synthetic people.** Sellers, dates and notes are invented on top of the 30 provided properties.
 
 ## What I cut
 
-What did you deliberately not build? Why was cutting it the right call for 24 hours?
+- **Real login:** the role switcher shows the two roles just as well, with no login wall for reviewers.
+- **Drag-and-drop:** "Move to…" buttons work on phones and only offer legal moves.
+- **Sending emails or texts, and alerts for Priya:** outside the core problem, and risky in a day.
+- **Adding, editing or deleting deals:** the problem is deals slipping, not data entry.
+- **AI-drafted follow-ups:** a bonus I chose not to start.
 
 ## What broke
 
-What failed during building or deployment? How did you find it and fix it? If nothing broke, say what you checked to be sure.
+- **The demo history had impossible dates.** Two deals had a next step set *after* its due date, which the app itself refuses. "Days in stage" always equaled "days quiet". Closed deals had no close date. All 98 tests passed. I found it by auditing every number in plain SQL and reading the raw history. Fixed, with 3 new tests.
+- **npm dropped Vitest's native binary.** The first fix (a macOS-only dev dependency) would have broken the Vercel build; I moved it to `optionalDependencies`.
+- **A risk caught before it shipped:** this Next.js version caches pages by default, so a `new Date()` in a page could freeze "today" at build time. Every page reads the date only after `await io()`, as the docs require.
+- **Smaller issues:**
+  - My `.env.local` paste included a stray comment line.
+  - Vercel couldn't connect to GitHub because the Vercel GitHub app isn't installed, so I deploy from the CLI.
 
 ## Hosting and cost
 
-Where is it hosted, what database, what does it cost per month at this scale, and what breaks first if 1,000 people use it tomorrow?
+- **Hosting and cost:** Vercel Hobby and Neon Postgres Free, so **$0/month** at this scale.
+- **What breaks first with 1,000 users tomorrow:**
+  1. **No login.** Anyone can act as anyone, and they all share one demo database.
+  2. **Neon's free compute limits and cold starts.** The database sleeps when idle, so the first request is slower.
+  3. **Loading every deal per page.** The detail page loads all deals and picks one, which is fine at 30 and wasteful at 30,000.
+- **Commercial use:** Vercel's Hobby plan isn't licensed for it.
 
 ## If I had one more week
 
-The next three things you would build or fix, in order, and why that order.
+1. **Real login, with agents and managers as accounts.** Everything else (alerts, history you can trust) depends on knowing who did what.
+2. **A morning digest for Daniel and alerts for Priya** when a deal goes stuck. The dashboard only helps when it's opened; Pipedrive and Follow Up Boss both push.
+3. **Logging calls and texts, plus adding and importing deals** from Daniel's spreadsheet. This makes the stale signal honest and gets real data in.
