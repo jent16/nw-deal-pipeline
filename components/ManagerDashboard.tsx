@@ -82,7 +82,7 @@ export function ManagerDashboard({ deals, today, agents, agentFilter }: {
 
       <section>
         <h2 className="text-lg font-semibold text-gray-900">Stuck deals</h2>
-        <p className="mb-3 text-sm text-gray-600">Overdue follow-ups first, then deals gone quiet past their stage limit.</p>
+        <p className="mb-3 text-sm text-gray-600">Overdue follow-ups and missed closings first, then deals gone quiet past their stage limit.</p>
         {stuck.length === 0 && <p className="text-sm text-gray-500">Nothing stuck.</p>}
         <ul className="space-y-2">
           {stuck.map((d) => {
