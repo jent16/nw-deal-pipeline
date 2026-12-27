@@ -36,7 +36,7 @@ Clicked through in a browser against the real database:
 - Recomputed $ by stage straight from properties.json with stages typed by hand: matched.
 - Found and fixed seed-history bugs (see ai_mistakes.md).
 
-## Final "double check everything" pass (Dec 27, ~3:20 PM PT)
+## Final "double check everything" pass (Dec 27, ~3:10 PM PT)
 
 - Fresh clone of the public repo → `npm install`, `npm test`, `next build`, all with no extra steps. No secrets in the repo.
 - Every file linked from the docs exists. Fixed the README's Node version (Next 16 needs 20.9+).
