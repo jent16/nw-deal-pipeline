@@ -86,7 +86,7 @@ npm test
 There are 103 tests:
 - **[`lib/rules.test.ts`](lib/rules.test.ts):**
   - every one of the 49 stage-to-stage moves
-  - "Dead" needs a reason
+  - "Dead" needs a reason, and Under Contract needs a close date
   - staleness on the day before, the day of and the day after each stage's limit
   - Closed and Dead never stale
   - overdue (due today vs. yesterday)
