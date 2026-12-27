@@ -21,6 +21,8 @@
 3. **A fix that would have broken the deploy.** npm dropped Vitest's native binary. Claude's first fix pinned a macOS-only package as a dev dependency, which works on a Mac but fails `npm install` on Vercel's Linux build. **Caught by:** reviewing the fix before deploying. **Changed:** moved it to `optionalDependencies`.
 4. **Wrong elapsed time.** After checkpoints 3–4, Claude told me I was "about 2½ hours in". It was about 20 minutes, and the wrong time also went into my notes. **Caught by:** Claude, when it read the real clock at the next checkpoint. Fixed in the notes.
 
+5. **Moves that silently broke "closing this week".** "Move to Under Contract" didn't ask for a close date, so a deal put under contract in the app could never be flagged as closing. "Move to Closed" kept the old expected date. The tests only covered seeded deals, which already had dates. **Caught by:** a final pass that traced real flows instead of re-running the tests. **Changed:** Under Contract now requires a close date, and Closed records today. 2 new tests.
+
 ## How I verified the work
 
 - **Rules (`lib/rules.test.ts`):** all 49 stage-to-stage moves, checked against a hand-written copy of the table. Staleness is tested for every stage on the day before, the day of, and the day after its limit. Overdue is tested for today vs. yesterday, and day counting across month ends, year ends and both daylight-saving switches.

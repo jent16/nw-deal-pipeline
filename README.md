@@ -83,7 +83,7 @@ The app needs one environment variable: `DATABASE_URL`.
 npm test
 ```
 
-There are 101 tests:
+There are 103 tests:
 - **[`lib/rules.test.ts`](lib/rules.test.ts):**
   - every one of the 49 stage-to-stage moves
   - "Dead" needs a reason
