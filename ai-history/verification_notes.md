@@ -22,3 +22,10 @@ Clicked through in a browser against the real database:
 - Priya's 12 stuck deals match the per-stage "stuck" counts and the seed tests.
 - Phone (375px): one column; the "Viewing as" label was hidden on small screens so it doesn't wrap.
 - Caught along the way: this Next.js version caches pages, so `new Date()` must come after `await io()` or "today" would freeze at build time.
+
+## Checkpoint 5: deploy + persistence (Dec 27, 2:50 PM PT)
+
+- Deployed to https://nw-deal-pipeline.vercel.app (DATABASE_URL set as a Vercel Secret, production only).
+- Wrote a note on the live site ("Persistence check: written before redeploy.") on deal /deals/3.
+- Ran `vercel --prod --force`. Production moved from dpl_7D3cu648… to dpl_CVGc8SFR…, and the note was still there after reload.
+- GitHub auto-deploy isn't connected (needs the Vercel GitHub app); deploys are run from the CLI.
