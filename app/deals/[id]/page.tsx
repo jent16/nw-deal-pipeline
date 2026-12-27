@@ -52,7 +52,7 @@ async function DealDetail({ params }: { params: PageProps<"/deals/[id]">["params
 
       <dl className="grid grid-cols-2 gap-3 rounded-lg border border-gray-200 bg-white p-4 text-sm sm:grid-cols-4">
         <div><dt className="text-gray-500">Stage</dt><dd className="font-medium">{deal.stage}</dd></div>
-        <div><dt className="text-gray-500">In stage</dt><dd className="font-medium">{daysBetween(deal.stageEnteredDate, today)} days</dd></div>
+        <div><dt className="text-gray-500">In stage</dt><dd className="font-medium">{daysBetween(deal.stageEnteredDate, today)} {daysBetween(deal.stageEnteredDate, today) === 1 ? "day" : "days"}</dd></div>
         <div>
           <dt className="text-gray-500">Last agent activity</dt>
           <dd className="font-medium">{relativeDay(deal.lastActivityDate, today)}{limit !== undefined && ` (limit ${limit}d)`}</dd>
@@ -112,7 +112,7 @@ async function DealDetail({ params }: { params: PageProps<"/deals/[id]">["params
       </section>
 
       {viewer.role === "manager" && limit !== undefined && (
-        <p className="text-xs text-gray-500">Quiet {daysQuiet(deal, today)} days by the agent&apos;s activity. Your notes don&apos;t count toward it.</p>
+        <p className="text-xs text-gray-500">Quiet {daysQuiet(deal, today)} {daysQuiet(deal, today) === 1 ? "day" : "days"} by the agent&apos;s activity. Your notes don&apos;t count toward it.</p>
       )}
     </div>
   );
