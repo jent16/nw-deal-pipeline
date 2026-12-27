@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "seed": "tsx --env-file=.env.local scripts/seed.ts"
+    "seed": "tsx --env-file=.env.local scripts/seed.ts",
+    "db:check": "tsx --env-file=.env.local scripts/check-db.ts"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
