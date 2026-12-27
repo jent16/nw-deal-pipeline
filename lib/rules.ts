@@ -50,13 +50,29 @@ export function canMove(from: Stage, to: Stage): boolean {
 
 export type MoveResult = { ok: true } | { ok: false; error: string };
 
-export function validateMove(input: { from: Stage; to: Stage; role: Role; reason?: string | null }): MoveResult {
+export function validateMove(input: {
+  from: Stage;
+  to: Stage;
+  role: Role;
+  reason?: string | null;
+  closeDate?: string | null;
+  today?: string;
+}): MoveResult {
   if (!canDo(input.role, "move")) return { ok: false, error: "Only the deal's agent can change its stage." };
   if (!canMove(input.from, input.to)) {
     return { ok: false, error: `A deal in ${input.from} can't move to ${input.to}.` };
   }
   if (input.to === "Dead" && !input.reason?.trim()) {
     return { ok: false, error: "Say why the deal died." };
+  }
+  // A contract has a closing date; without it "closing this week" can never fire.
+  if (input.to === "Under Contract") {
+    if (!input.closeDate || !/^\d{4}-\d{2}-\d{2}$/.test(input.closeDate)) {
+      return { ok: false, error: "Set the expected close date." };
+    }
+    if (input.today && daysBetween(input.today, input.closeDate) < 0) {
+      return { ok: false, error: "The expected close date can't be in the past." };
+    }
   }
   return { ok: true };
 }

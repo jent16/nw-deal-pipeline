@@ -64,7 +64,7 @@ Full reasoning is in [DECISION_LOG.md](DECISION_LOG.md). The top three:
 
 ## Running locally
 
-Needs Node 20+ and a Postgres database (a free Neon project works).
+Needs Node 20.9+ and a Postgres database (a free Neon project works).
 
 ```bash
 git clone https://github.com/jent16/nw-deal-pipeline.git

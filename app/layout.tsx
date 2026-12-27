@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { resetDemo, switchViewer } from "./actions";
 import { VIEWERS, getViewer } from "@/lib/viewer";
+import { ResetButton } from "@/components/ResetButton";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -28,7 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="mx-auto max-w-7xl px-4 pb-8 text-sm text-gray-500">
           <form action={resetDemo} className="flex flex-wrap items-center gap-2">
             <span>Demo data is synthetic and dated relative to today.</span>
-            <button className="underline">Reset demo data</button>
+            <ResetButton />
           </form>
         </footer>
       </body>

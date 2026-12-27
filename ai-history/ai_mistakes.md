@@ -16,3 +16,9 @@ Write each one as it happens: what it produced, how I caught it, what I changed.
 - **How I caught it:** I didn't trust "everything passes" and asked for a full number check. An independent SQL recount matched the UI, but reading the raw history rows exposed the impossible dates.
 - **A second AI mistake inside the audit:** its first audit query compared dates in two formats and flagged every deal; its second used a regex that silently matched nothing and returned "0 problems". Printing raw rows settled it.
 - **Changed:** 3 new tests (next step never set after due; days in stage differs from quiet; closed deals have a close date), then fixed the seed. Flag counts stayed identical.
+
+## Moves that silently broke "closing this week" (Dec 27, ~3:15 PM PT)
+
+- **What the AI produced:** "Move to Under Contract" didn't ask for a close date, so a deal that went under contract *in the app* could never be flagged "closing this week". "Move to Closed" kept the old expected date, so "Closed on" showed the wrong day. The tests didn't catch it: they only covered seeded deals, which already had dates.
+- **How I caught it:** a final "double check everything" pass that traced real flows through the rules instead of re-running tests.
+- **Changed:** Under Contract now requires a close date (not in the past), and Closed records today. 2 new tests in rules.test.ts.

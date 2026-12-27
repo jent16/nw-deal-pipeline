@@ -13,7 +13,7 @@ function Status({ state }: { state: ActionState }) {
   return null;
 }
 
-export function MoveForm({ dealId, moves }: { dealId: number; moves: Stage[] }) {
+export function MoveForm({ dealId, moves, today, closeDate }: { dealId: number; moves: Stage[]; today: string; closeDate: string | null }) {
   const [state, action, pending] = useActionState(moveStage, {});
   const [to, setTo] = useState<Stage | "">("");
   if (moves.length === 0) return <p className="text-sm text-gray-600">Closed is final. No more moves.</p>;
@@ -30,6 +30,12 @@ export function MoveForm({ dealId, moves }: { dealId: number; moves: Stage[] }) 
       </div>
       {to === "Dead" && (
         <textarea name="reason" required placeholder="Why did it die? (required)" className={input} rows={2} />
+      )}
+      {to === "Under Contract" && (
+        <label className="block text-sm text-gray-700">
+          Expected close date (required)
+          <input name="closeDate" type="date" required min={today} defaultValue={closeDate && closeDate >= today ? closeDate : ""} className={`${input} mt-1 w-auto`} />
+        </label>
       )}
       {to && (
         <button className={button} disabled={pending}>{pending ? "Saving…" : "Confirm"}</button>

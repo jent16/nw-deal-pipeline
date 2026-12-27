@@ -77,6 +77,20 @@ describe("stage transitions", () => {
     if (!r.ok) expect(r.error).toMatch(/Lead/);
   });
 
+  // Found by tracing a real flow: without a close date, a deal that goes under
+  // contract in the app could never show up as "closing this week".
+  it("moving to Under Contract needs an expected close date that isn't in the past", () => {
+    const base = { from: "Offer Made" as Stage, to: "Under Contract" as Stage, role: "agent" as const, today: TODAY };
+    expect(validateMove(base).ok).toBe(false);
+    expect(validateMove({ ...base, closeDate: "2026-12-26" }).ok).toBe(false);
+    expect(validateMove({ ...base, closeDate: TODAY }).ok).toBe(true);
+    expect(validateMove({ ...base, closeDate: "2027-01-15" }).ok).toBe(true);
+  });
+
+  it("other moves don't need a close date", () => {
+    expect(validateMove({ from: "Under Contract", to: "Closed", role: "agent", today: TODAY }).ok).toBe(true);
+  });
+
   it("a manager cannot move stages", () => {
     expect(validateMove({ from: "Lead", to: "Evaluating", role: "manager" }).ok).toBe(false);
   });

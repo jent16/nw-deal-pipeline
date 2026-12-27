@@ -77,7 +77,7 @@ async function DealDetail({ params }: { params: PageProps<"/deals/[id]">["params
           {canDo(viewer.role, "move") && (
             <section className="rounded-lg border border-gray-200 bg-white p-4">
               <h2 className="mb-2 font-semibold">Move stage</h2>
-              <MoveForm key={deal.stage} dealId={deal.id} moves={ALLOWED_MOVES[deal.stage]} />
+              <MoveForm key={deal.stage} dealId={deal.id} moves={ALLOWED_MOVES[deal.stage]} today={today} closeDate={deal.expectedCloseDate} />
             </section>
           )}
           {canDo(viewer.role, "nextStep") && !isTerminal(deal.stage) && (

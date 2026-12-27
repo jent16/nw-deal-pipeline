@@ -39,12 +39,20 @@ export async function moveStage(_prev: ActionState, form: FormData): Promise<Act
   if ("error" in found) return { error: found.error };
   const from = found.deal.stage;
 
-  const check = validateMove({ from, to, role: viewer.role, reason });
+  const closeDate = String(form.get("closeDate") ?? "") || null;
+  const today = toDay(new Date());
+  const check = validateMove({ from, to, role: viewer.role, reason, closeDate, today });
   if (!check.ok) return { error: check.error };
 
   const db = sql();
   const now = new Date().toISOString();
-  const note = to === "Dead" ? reason : from === "Dead" ? `Reopened${reason ? `: ${reason}` : ""}` : reason;
+  // Under Contract sets the expected close date; Closed records the day it actually closed.
+  const newClose = to === "Under Contract" ? closeDate : to === "Closed" ? today : null;
+  const note =
+    to === "Dead" ? reason
+    : from === "Dead" ? `Reopened${reason ? `: ${reason}` : ""}`
+    : to === "Under Contract" ? `Expected to close ${closeDate}`
+    : reason;
   // `AND stage = from` stops a double-submit or a stale tab from applying a move twice.
   const [updated] = await db.transaction([
     db`UPDATE deals SET
@@ -52,6 +60,7 @@ export async function moveStage(_prev: ActionState, form: FormData): Promise<Act
          stage_entered_at = ${now},
          last_activity_at = ${now},
          dead_reason = ${to === "Dead" ? reason : null},
+         expected_close_date = COALESCE(${newClose}::date, expected_close_date),
          next_step_text = CASE WHEN ${isTerminal(to)} THEN NULL ELSE next_step_text END,
          next_step_date = CASE WHEN ${isTerminal(to)} THEN NULL ELSE next_step_date END
        WHERE id = ${dealId} AND stage = ${from}
