@@ -131,6 +131,9 @@ function middayOn(day: string, hourOffset = 0): string {
 }
 
 const STEP_GAP_DAYS = 3;
+const SETTLE_DAYS = 2;
+const minDay = (a: string, b: string) => (a < b ? a : b);
+const maxDay = (a: string, b: string) => (a > b ? a : b);
 
 export function buildSeed(properties: Property[], today: string) {
   if (properties.length < SPECS.length) throw new Error(`Need ${SPECS.length} properties, got ${properties.length}`);
@@ -144,9 +147,12 @@ export function buildSeed(properties: Property[], today: string) {
     const agent = AGENTS.find((a) => a.id === spec.agent)!;
     const path = pathTo(spec);
 
-    // Lay the stage changes out backwards from the last activity day.
+    // Lay the stage changes out backwards. A live deal with follow-up work entered its
+    // stage a couple of days before that work, so "days in stage" and "days quiet" differ.
     const lastDay = addDays(today, -spec.quiet);
-    const stageDays = path.map((_, k) => addDays(lastDay, -(path.length - 1 - k) * STEP_GAP_DAYS));
+    const live = spec.stage !== "Closed" && spec.stage !== "Dead";
+    const stageEntryDay = live && spec.lastNote ? addDays(lastDay, -SETTLE_DAYS) : lastDay;
+    const stageDays = path.map((_, k) => addDays(stageEntryDay, -(path.length - 1 - k) * STEP_GAP_DAYS));
     const log = (row: Omit<ActivityRow, "deal_id">) => activity.push({ deal_id: id, ...row });
     const byAgent = { actor_name: agent.name, actor_role: "agent" as const };
 
@@ -162,7 +168,10 @@ export function buildSeed(properties: Property[], today: string) {
       });
     }
     if (spec.next) {
-      log({ ...byAgent, type: "next_step", from_stage: null, to_stage: null, text: `${spec.next[0]} (due ${addDays(today, spec.next[1])})`, created_at: middayOn(lastDay, 0) });
+      // Set on the due date at the latest (the app refuses past due dates), never before the stage began.
+      const due = addDays(today, spec.next[1]);
+      const setOn = maxDay(stageEntryDay, minDay(lastDay, due));
+      log({ ...byAgent, type: "next_step", from_stage: null, to_stage: null, text: `${spec.next[0]} (due ${due})`, created_at: middayOn(setOn, 0) });
     }
     if (spec.lastNote) {
       log({ ...byAgent, type: "note", from_stage: null, to_stage: null, text: spec.lastNote, created_at: middayOn(lastDay, 1) });
@@ -192,7 +201,8 @@ export function buildSeed(properties: Property[], today: string) {
       stage: spec.stage,
       next_step_text: spec.next?.[0] ?? null,
       next_step_date: spec.next ? addDays(today, spec.next[1]) : null,
-      expected_close_date: spec.close !== undefined ? addDays(today, spec.close) : null,
+      // A closed deal's close date is the day it closed.
+      expected_close_date: spec.close !== undefined ? addDays(today, spec.close) : spec.stage === "Closed" ? lastDay : null,
       dead_reason: spec.deadReason ?? null,
       last_activity_at: lastAgentAt,
       stage_entered_at: lastStageAt,

@@ -58,7 +58,7 @@ async function DealDetail({ params }: { params: PageProps<"/deals/[id]">["params
           <dd className="font-medium">{relativeDay(deal.lastActivityDate, today)}{limit !== undefined && ` (limit ${limit}d)`}</dd>
         </div>
         <div>
-          <dt className="text-gray-500">Expected close</dt>
+          <dt className="text-gray-500">{deal.stage === "Closed" ? "Closed on" : "Expected close"}</dt>
           <dd className="font-medium">{deal.expectedCloseDate ? `${shortDate(deal.expectedCloseDate)} (${relativeDay(deal.expectedCloseDate, today)})` : "–"}</dd>
         </div>
         <div className="col-span-2 sm:col-span-4">

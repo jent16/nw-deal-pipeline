@@ -29,3 +29,9 @@ Clicked through in a browser against the real database:
 - Wrote a note on the live site ("Persistence check: written before redeploy.") on deal /deals/3.
 - Ran `vercel --prod --force`. Production moved from dpl_7D3cu648… to dpl_CVGc8SFR…, and the note was still there after reload.
 - GitHub auto-deploy isn't connected (needs the Vercel GitHub app); deploys are run from the CLI.
+
+## Full number check (Dec 27, ~3:10 PM PT)
+
+- Recomputed every dashboard number in plain SQL (no rules.ts): stage counts, $ by stage, 24 open deals / $5.23M, per-agent overdue/stale/closing, 13 stuck. All matched the live site.
+- Recomputed $ by stage straight from properties.json with stages typed by hand: matched.
+- Found and fixed seed-history bugs (see ai_mistakes.md).

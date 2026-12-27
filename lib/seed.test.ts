@@ -69,6 +69,29 @@ describe("seed data", () => {
     }
   });
 
+  // Found in a manual audit: deals 6 and 12 had a next step "set" a day after it was due,
+  // which the app itself refuses. The history has to be something a real agent could produce.
+  it("a next step is never set after its due date", () => {
+    for (const a of seed.activity.filter((a) => a.type === "next_step")) {
+      const due = a.text!.match(/due (\d{4}-\d{2}-\d{2})/)![1];
+      expect(toDay(new Date(a.created_at)) <= due, `deal ${a.deal_id}`).toBe(true);
+    }
+  });
+
+  it("days in stage is not just a copy of days quiet", () => {
+    const open = seed.deals.filter((d) => d.stage !== "Closed" && d.stage !== "Dead");
+    for (const d of open) expect(d.stage_entered_at <= d.last_activity_at).toBe(true);
+    const differs = open.filter((d) => toDay(new Date(d.stage_entered_at)) !== toDay(new Date(d.last_activity_at)));
+    expect(differs.length).toBeGreaterThanOrEqual(open.length / 2);
+  });
+
+  it("closed deals have a close date that is not in the future", () => {
+    for (const d of seed.deals.filter((d) => d.stage === "Closed")) {
+      expect(d.expected_close_date).not.toBeNull();
+      expect(d.expected_close_date! <= TODAY).toBe(true);
+    }
+  });
+
   it("no event is in the future", () => {
     const endOfToday = `${TODAY}T23:59:59-06:00`;
     for (const a of seed.activity) expect(new Date(a.created_at) <= new Date(endOfToday)).toBe(true);
