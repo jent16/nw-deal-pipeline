@@ -54,8 +54,8 @@ export function attentionReason(deal: DealTiming & { nextStepText: string | null
   }
 }
 
-export const ATTENTION_STYLE: Record<Exclude<Attention, "none">, { label: string; badge: string; border: string }> = {
-  overdue: { label: "Overdue", badge: "bg-red-100 text-red-800 ring-red-300", border: "border-l-red-500" },
-  stale: { label: "Stale", badge: "bg-orange-100 text-orange-800 ring-orange-300", border: "border-l-orange-500" },
-  closing: { label: "Closing this week", badge: "bg-blue-100 text-blue-800 ring-blue-300", border: "border-l-blue-500" },
+export const ATTENTION_STYLE: Record<Exclude<Attention, "none">, { label: string; badge: string; border: string; tile: string }> = {
+  overdue: { label: "Overdue", badge: "bg-red-100 text-red-800 ring-red-300", border: "border-l-red-500", tile: "bg-red-50" },
+  stale: { label: "Stale", badge: "bg-orange-100 text-orange-800 ring-orange-300", border: "border-l-orange-500", tile: "bg-orange-50" },
+  closing: { label: "Closing this week", badge: "bg-blue-100 text-blue-800 ring-blue-300", border: "border-l-blue-500", tile: "bg-blue-50" },
 };

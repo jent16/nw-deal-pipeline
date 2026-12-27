@@ -90,7 +90,7 @@ export function ManagerDashboard({ deals, today, agents, agentFilter }: {
             const limit = STALE_AFTER_DAYS[d.stage]!;
             return (
               <li key={d.id}>
-                <Link href={`/deals/${d.id}`} className={`block rounded-lg border border-l-4 border-gray-200 bg-white p-3 hover:border-gray-400 ${ATTENTION_STYLE[a].border}`}>
+                <Link href={`/deals/${d.id}`} className={`block rounded-lg border border-l-4 border-gray-200 p-3 hover:border-gray-400 ${ATTENTION_STYLE[a].border} ${ATTENTION_STYLE[a].tile}`}>
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="font-medium text-gray-900">{d.address} <span className="font-normal text-gray-600">· {d.agentName}</span></p>
                     <span className="text-sm text-gray-700">{d.stage} · {compactMoney(d.listPrice)}</span>

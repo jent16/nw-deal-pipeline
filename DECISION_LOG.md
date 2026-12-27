@@ -32,6 +32,10 @@ Include at least one product decision, one technical decision, and one hosting d
 - **Closing this week** means the expected close date is today through 7 days out.
 - **Days are calendar days in Central time**, not 24-hour blocks. The properties are in TX and GA, and "2 days" to an agent means two calendar days.
 
+## Reference checked
+
+Pipedrive's "rotting" feature works like my stale rule: a per-stage idle limit, with the deal tile turning red. I borrowed the tinted tile. The difference: in Pipedrive any note resets the timer. Here Priya's notes don't, so her "any update?" can't hide the deal she's worried about. (Source: Pipedrive help center, "The Rotting feature".)
+
 ## Assumptions
 
 What did you assume about the user, the data, or the domain? How would the product change if an assumption is wrong?

@@ -27,8 +27,8 @@ export function DealCard({ deal, today, showAgent = false, showStage = false }: 
   return (
     <Link
       href={`/deals/${deal.id}`}
-      className={`block rounded-lg border border-l-4 border-gray-200 bg-white p-3 shadow-sm hover:border-gray-400 ${
-        a === "none" ? "border-l-gray-200" : ATTENTION_STYLE[a].border
+      className={`block rounded-lg border border-l-4 border-gray-200 p-3 shadow-sm hover:border-gray-400 ${
+        a === "none" ? "border-l-gray-200 bg-white" : `${ATTENTION_STYLE[a].border} ${ATTENTION_STYLE[a].tile}`
       }`}
     >
       <div className="flex items-start justify-between gap-2">
