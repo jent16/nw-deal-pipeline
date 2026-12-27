@@ -10,3 +10,15 @@
   - removed Negotiating → Offer Made (counteroffer) → 2 failed
   - manager note resets staleness → 1 failed
 - Dates are calendar days in America/Chicago, with tests across month/year ends and both DST switches.
+
+## Checkpoints 3+4: screens (Dec 27, ~2:50 PM PT)
+
+Clicked through in a browser against the real database:
+- Board order: overdue (4, 3, 2, 1 days late), then stale, then closing this week.
+- Note, next step, and a stage move on 2765 Walnut Dr all saved. The overdue/stale flags cleared, and only legal moves were offered.
+- Removed the browser's `required` check and submitted "Mark dead" with no reason: the server refused ("Say why the deal died.").
+- As Daniel, opening Marcus's deal (/deals/16) gives a 404.
+- As Priya: no move or next-step controls. Her note on a stale deal was labeled "Priya (Manager)" and the deal **stayed stale**.
+- Priya's 12 stuck deals match the per-stage "stuck" counts and the seed tests.
+- Phone (375px): one column; the "Viewing as" label was hidden on small screens so it doesn't wrap.
+- Caught along the way: this Next.js version caches pages, so `new Date()` must come after `await io()` or "today" would freeze at build time.
