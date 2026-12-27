@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Deal } from "@/lib/data";
 import { ATTENTION_STYLE, compactMoney, relativeDay } from "@/lib/format";
-import { STAGES, STALE_AFTER_DAYS, attentionOf, daysBetween, daysQuiet, isTerminal, sortForMorning } from "@/lib/rules";
+import { STAGES, STALE_AFTER_DAYS, attentionOf, daysBetween, daysQuiet, isCloseMissed, isNextStepOverdue, isTerminal, sortForMorning } from "@/lib/rules";
 import { ManagerNoteFlag } from "./DealCard";
 
 export function ManagerDashboard({ deals, today, agents, agentFilter }: {
@@ -97,7 +97,8 @@ export function ManagerDashboard({ deals, today, agents, agentFilter }: {
                   </div>
                   <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-700">
                     <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ring-1 ${ATTENTION_STYLE[a].badge}`}>{ATTENTION_STYLE[a].label}</span>
-                    {d.nextStepDate && a === "overdue" && <span>Next step due {relativeDay(d.nextStepDate, today)}</span>}
+                    {isNextStepOverdue(d, today) && <span>Next step due {relativeDay(d.nextStepDate!, today)}</span>}
+                    {isCloseMissed(d, today) && <span>Close date passed {relativeDay(d.expectedCloseDate!, today)}</span>}
                     <span>Quiet {daysQuiet(d, today)}d / limit {limit}d</span>
                     <span>In stage {daysBetween(d.stageEnteredDate, today)}d</span>
                     <ManagerNoteFlag deal={d} />

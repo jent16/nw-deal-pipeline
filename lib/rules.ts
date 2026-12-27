@@ -122,9 +122,27 @@ export function isStale(deal: DealTiming, today: string): boolean {
   return daysQuiet(deal, today) > limit;
 }
 
-export function isOverdue(deal: DealTiming, today: string): boolean {
+export function isNextStepOverdue(deal: DealTiming, today: string): boolean {
   if (isTerminal(deal.stage) || !deal.nextStepDate) return false;
   return daysBetween(deal.nextStepDate, today) > 0;
+}
+
+/** The expected close date passed and the deal still isn't Closed (or Dead). */
+export function isCloseMissed(deal: DealTiming, today: string): boolean {
+  if (isTerminal(deal.stage) || !deal.expectedCloseDate) return false;
+  return daysBetween(deal.expectedCloseDate, today) > 0;
+}
+
+/** Overdue = a promise was missed: the next step's date or the expected close date. */
+export function isOverdue(deal: DealTiming, today: string): boolean {
+  return isNextStepOverdue(deal, today) || isCloseMissed(deal, today);
+}
+
+/** Days past the most-missed promise (0 if nothing is overdue). */
+export function daysOverdue(deal: DealTiming, today: string): number {
+  const late = (day: string | null) => (day ? Math.max(0, daysBetween(day, today)) : 0);
+  if (isTerminal(deal.stage)) return 0;
+  return Math.max(late(deal.nextStepDate), late(deal.expectedCloseDate));
 }
 
 export function isClosingThisWeek(deal: DealTiming, today: string): boolean {
@@ -146,7 +164,7 @@ const ATTENTION_RANK: Record<Attention, number> = { overdue: 0, stale: 1, closin
 function severity(deal: DealTiming, attention: Attention, today: string): number {
   switch (attention) {
     case "overdue":
-      return daysBetween(deal.nextStepDate!, today);
+      return daysOverdue(deal, today);
     case "stale":
       return daysQuiet(deal, today) - STALE_AFTER_DAYS[deal.stage]!;
     case "closing":

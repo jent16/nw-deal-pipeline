@@ -106,7 +106,7 @@ const SPECS: Spec[] = [
   { agent: 3, seller: "Diane Wallace", stage: "Evaluating", quiet: 1, next: ["Pull comps", 3] },
   { agent: 3, seller: "Frank Morales", stage: "Offer Made", quiet: 4, lastNote: "Offer sent. No reply yet." },
   { agent: 3, seller: "Nancy Hill", stage: "Negotiating", quiet: 0, next: ["Call about repair credit", 2] },
-  { agent: 3, seller: "Raymond Cole", stage: "Under Contract", quiet: 10, close: 12, next: ["Get the HOA documents", 1] },
+  { agent: 3, seller: "Raymond Cole", stage: "Under Contract", quiet: 10, close: -2, next: ["Get the HOA documents", 1], lastNote: "Lender still waiting on the HOA documents." },
   { agent: 3, seller: "Karen Ward", stage: "Dead", quiet: 4, diedFrom: "Under Contract", deadReason: "Inspection found foundation damage and the buyer walked." },
   { agent: 3, seller: "Steven Price", stage: "Closed", quiet: 30 },
   { agent: 3, seller: "Laura Bennett", stage: "Lead", quiet: 0, next: ["First call", 1] },

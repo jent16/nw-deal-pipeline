@@ -32,7 +32,9 @@ Daniel is an agent with about 30 live deals, and his problem isn't data entry. I
 ## Boundary rules (my calls)
 
 - **Stale** means quiet for *more than* the stage limit. A Lead touched exactly 2 days ago is fine; on day 3 it's stale.
-- **Overdue** means the next-step date is before today. Due today isn't overdue yet.
+- **Overdue** means a promise was missed: the next-step date **or the expected close date** is before today, and the deal isn't Closed or Dead. Due today isn't overdue yet. (I added the close date after a final check found that a deal could miss its closing and get no warning at all.)
+- **A future next step does not pause staleness.** A Lead with "call back Jan 2" still goes stale after 2 days. Staleness measures whether Daniel is working the deal, and a far-off date can hide a cold lead. Pipedrive does the same.
+- **Moving to Under Contract requires an expected close date**, and moving to Closed records the day it closed. Otherwise "closing this week" could never fire for deals put under contract in the app.
 - **Closing this week** means the expected close date is today through 7 days out.
 - **Days are calendar days in Central time**, not 24-hour blocks. The properties are in TX and GA, and "2 days" to an agent means two calendar days.
 

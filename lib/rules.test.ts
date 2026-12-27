@@ -9,6 +9,7 @@ import {
   canMove,
   daysBetween,
   isClosingThisWeek,
+  isCloseMissed,
   isOverdue,
   isStale,
   lastActivityAfter,
@@ -159,6 +160,26 @@ describe("overdue", () => {
   it("no next step is not overdue", () => {
     expect(isOverdue(deal({ nextStepDate: null }), TODAY)).toBe(false);
   });
+  // Decision (Dec 27): a missed close date is a broken promise, like a missed next step.
+  it("a close date that passed without closing is overdue", () => {
+    expect(isOverdue(deal({ stage: "Under Contract", expectedCloseDate: "2026-12-26" }), TODAY)).toBe(true);
+    expect(isCloseMissed(deal({ stage: "Under Contract", expectedCloseDate: "2026-12-26" }), TODAY)).toBe(true);
+  });
+  it("closing today is not overdue yet", () => {
+    expect(isOverdue(deal({ stage: "Under Contract", expectedCloseDate: TODAY }), TODAY)).toBe(false);
+  });
+  it("a Closed deal with a past close date is not overdue", () => {
+    expect(isOverdue(deal({ stage: "Closed", expectedCloseDate: "2026-12-01" }), TODAY)).toBe(false);
+  });
+  it("overdue severity uses whichever promise is more overdue", () => {
+    const a = deal({ id: 1, stage: "Under Contract", nextStepDate: "2026-12-26", expectedCloseDate: "2026-12-20" });
+    const b = deal({ id: 2, nextStepDate: "2026-12-24" });
+    expect(sortForMorning([b, a], TODAY).map((d) => d.id)).toEqual([1, 2]);
+  });
+  it("a future next step does NOT pause staleness (decision: keep it stale)", () => {
+    expect(isStale(deal({ stage: "Lead", lastActivityDate: "2026-12-20", nextStepDate: "2027-01-02" }), TODAY)).toBe(true);
+  });
+
   it("Closed and Dead deals are never overdue", () => {
     expect(isOverdue(deal({ stage: "Closed", nextStepDate: "2026-12-01" }), TODAY)).toBe(false);
     expect(isOverdue(deal({ stage: "Dead", nextStepDate: "2026-12-01" }), TODAY)).toBe(false);

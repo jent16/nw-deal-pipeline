@@ -4,6 +4,8 @@ import {
   attentionOf,
   daysBetween,
   daysQuiet,
+  isCloseMissed,
+  isNextStepOverdue,
   type Attention,
   type DealTiming,
 } from "./rules";
@@ -43,8 +45,12 @@ export function relativeDay(day: string, today: string) {
 export function attentionReason(deal: DealTiming & { nextStepText: string | null }, today: string): string | null {
   const a = attentionOf(deal, today);
   switch (a) {
-    case "overdue":
-      return `Next step was due ${relativeDay(deal.nextStepDate!, today)}: ${deal.nextStepText ?? "(no text)"}`;
+    case "overdue": {
+      const parts: string[] = [];
+      if (isNextStepOverdue(deal, today)) parts.push(`Next step was due ${relativeDay(deal.nextStepDate!, today)}: ${deal.nextStepText ?? "(no text)"}`);
+      if (isCloseMissed(deal, today)) parts.push(`Was expected to close ${relativeDay(deal.expectedCloseDate!, today)} and hasn't`);
+      return parts.join(". ");
+    }
     case "stale":
       return `No activity for ${plural(daysQuiet(deal, today), "day")} (limit for ${deal.stage} is ${STALE_AFTER_DAYS[deal.stage]})`;
     case "closing":

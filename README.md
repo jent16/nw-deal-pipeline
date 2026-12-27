@@ -15,7 +15,7 @@ Daniel juggles about 30 live deals in a spreadsheet, texts and sticky notes, and
 No login: use the **Viewing as** switch at the top.
 
 1. **As Daniel** (the default), the **Today** list shows what needs him, in order:
-   - 🔴 **Overdue:** the next step's date has passed.
+   - 🔴 **Overdue:** a next step's date or the expected close date has passed.
    - 🟠 **Stale:** no activity for longer than the stage allows.
    - 🔵 **Closing this week.**
 
@@ -83,13 +83,13 @@ The app needs one environment variable: `DATABASE_URL`.
 npm test
 ```
 
-There are 103 tests:
+There are 108 tests:
 - **[`lib/rules.test.ts`](lib/rules.test.ts):**
   - every one of the 49 stage-to-stage moves
   - "Dead" needs a reason, and Under Contract needs a close date
   - staleness on the day before, the day of and the day after each stage's limit
   - Closed and Dead never stale
-  - overdue (due today vs. yesterday)
+  - overdue (due today vs. yesterday, and a missed close date)
   - closing-this-week edges
   - morning sort order
   - roles, including that a manager's note doesn't reset staleness

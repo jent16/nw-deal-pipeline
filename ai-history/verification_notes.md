@@ -35,3 +35,10 @@ Clicked through in a browser against the real database:
 - Recomputed every dashboard number in plain SQL (no rules.ts): stage counts, $ by stage, 24 open deals / $5.23M, per-agent overdue/stale/closing, 13 stuck. All matched the live site.
 - Recomputed $ by stage straight from properties.json with stages typed by hand: matched.
 - Found and fixed seed-history bugs (see ai_mistakes.md).
+
+## Final "double check everything" pass (Dec 27, ~3:20 PM PT)
+
+- Fresh clone of the public repo → `npm install`, `npm test`, `next build`, all with no extra steps. No secrets in the repo.
+- Every file linked from the docs exists. Fixed the README's Node version (Next 16 needs 20.9+).
+- Traced real flows through the rules and found 4 gaps. Fixed 2 that were bugs (Under Contract had no close date; Closed kept the old date). Asked about 2 rule changes; my decisions: a missed close date = Overdue; a future next step does NOT pause staleness. Tests added for all of them (108 total).
+- Clicked through Offer Made → Under Contract (asks for a close date, then shows "Closing this week") → Closed ("Closed on: today").
