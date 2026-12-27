@@ -25,6 +25,13 @@ For each: the decision, the options you considered, and why you chose this one.
 
 Include at least one product decision, one technical decision, and one hosting decision.
 
+## Boundary rules (my calls, Dec 27)
+
+- **Stale** means quiet for *more than* the stage limit. A Lead touched exactly 2 days ago is fine; on day 3 it's stale.
+- **Overdue** means the next-step date is before today. Due today is not overdue yet.
+- **Closing this week** means the expected close date is today through 7 days out.
+- **Days are calendar days in Central time**, not 24-hour blocks. The properties are in TX and GA, and "2 days" to an agent means two calendar days.
+
 ## Assumptions
 
 What did you assume about the user, the data, or the domain? How would the product change if an assumption is wrong?
