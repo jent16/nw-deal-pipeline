@@ -11,7 +11,7 @@
   - manager note resets staleness → 1 failed
 - Dates are calendar days in America/Chicago, with tests across month/year ends and both DST switches.
 
-## Checkpoints 3+4: screens (Dec 27, ~2:50 PM PT)
+## Checkpoints 3+4: screens (Dec 27, ~12:50 PM PT)
 
 Clicked through in a browser against the real database:
 - Board order: overdue (4, 3, 2, 1 days late), then stale, then closing this week.
