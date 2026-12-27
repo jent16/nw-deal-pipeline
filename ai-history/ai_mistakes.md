@@ -9,7 +9,7 @@ Write each one as it happens: what it produced, how I caught it, what I changed.
 - **Caught by:** reviewing the fix before deploying it.
 - **Changed to:** `optionalDependencies`, which npm skips on other platforms.
 
-## Seed history the app itself would reject (Dec 27, ~3:10 PM PT)
+## Seed history the app itself would reject (Dec 27, ~3:00 PM PT)
 
 - **What the AI produced:** seed data where deals 6 and 12 had a next step logged *after* its due date (e.g. "Follow up on the offer (due Dec 25)" set on Dec 26). The app refuses past due dates, so no real agent could create that history. All 98 tests passed anyway, because none checked it.
 - **Also wrong:** every live deal entered its stage on the same day as its last activity, so Priya's "In stage" column always equaled "Quiet". And closed deals had no close date.
