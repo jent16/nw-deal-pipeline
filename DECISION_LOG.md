@@ -2,8 +2,8 @@
 
 **Track:** 2, Agent Deal Pipeline
 **Start:** Sun Dec 27, 2026, 12:29 PM PT
-**End:** _(fill in at submit)_
-**Hours worked:** _(fill in at submit)_
+**End:** Mon Dec 28, 2026, 12:29 PM PT (video recorded ~2:15 PM PT, after the window)
+**Hours worked:** ~4
 
 
 ## The user and the problem
