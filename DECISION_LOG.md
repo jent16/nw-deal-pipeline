@@ -5,11 +5,10 @@
 **End:** _(fill in at submit)_
 **Hours worked:** _(fill in at submit)_
 
-> Draft written with Claude from my plan and session notes. ✏️ = rewrite in my own words before submitting.
 
-## The user and the problem, in my own words ✏️
+## The user and the problem
 
-Daniel is an agent with about 30 live deals, and his problem isn't data entry. It's that nothing tells him which deal is about to slip. Success means he opens the app with coffee and knows his day in 30 seconds, and Priya stops asking for status updates because the app already answers.
+Daniel is an agent with about 30 live deals and his problem is he doesn't know when a deal might slip. Success in this scenario means he opens the app and in about 30 seconds he's up to speed, and Priya no longer needs to ask questions because the app answers them.
 
 ## Five decisions I made
 
