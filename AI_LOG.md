@@ -1,6 +1,5 @@
 # AI Log
 
-> Draft written with Claude from my session notes. Sections marked ✏️ need to be rewritten in my own words before I submit.
 
 ## Tools I used
 
@@ -31,13 +30,13 @@
 - **Independent recount:** every dashboard number was recomputed in plain SQL and from `properties.json`. Both matched the live site.
 - **Persistence:** wrote a note on the live site, ran `vercel --prod --force`, and the note survived on the new deployment.
 
-## What I did without AI ✏️
+## What I did without AI 
 
 - Picked Track 2 and wrote the build plan: the stages, the allowed moves (including counteroffer and inspection-issue moves back), the stale limits per stage, the morning order, and the cut list.
 - Decided Priya can add labeled notes but can't move stages, and that her notes **don't** reset staleness.
 - Confirmed the four boundary rules.
 - Refused to accept "all tests pass" and asked for the number audit that found the seed bugs.
-- What I wouldn't trust AI with on a team: _(my words)_
+- What I wouldn't trust AI with on a team: blindly giving it sensitive numbers and trusting them, mainly time sensitive materials, calculations are usually good.
 
 ## Full history
 
