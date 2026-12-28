@@ -4,7 +4,7 @@ Keeps a real estate agent's deals from slipping through the cracks, and lets his
 
 **Live URL:** https://nw-deal-pipeline.vercel.app
 **Track:** 2, Agent Deal Pipeline
-**Video walkthrough:** _(link)_
+**Video walkthrough:** https://www.loom.com/share/f5a3ebe3fd0f46a0baeeff9cffe0ab55
 
 ## The problem
 
